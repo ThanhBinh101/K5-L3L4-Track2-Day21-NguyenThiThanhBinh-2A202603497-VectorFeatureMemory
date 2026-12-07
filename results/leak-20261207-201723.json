@@ -1,0 +1,66 @@
+[
+  {
+    "probe": "analyst + SET LOCAL branch",
+    "visible_rows": 1864,
+    "foreign_rows": 0,
+    "expected_foreign": 0,
+    "pass": true,
+    "note": "\u0111\u01b0\u1eddng an to\u00e0n"
+  },
+  {
+    "probe": "analyst, qu\u00ean \u0111\u1eb7t branch",
+    "visible_rows": 0,
+    "foreign_rows": 0,
+    "expected_foreign": 0,
+    "pass": true,
+    "note": "fail-closed: kh\u00f4ng c\u00f3 ng\u1eef c\u1ea3nh -> 0 d\u00f2ng"
+  },
+  {
+    "probe": "pool: request tr\u01b0\u1edbc SET (session), request sau qu\u00ean",
+    "visible_rows": 17605,
+    "foreign_rows": 17605,
+    "expected_foreign": 1,
+    "pass": true,
+    "note": "r\u00f2 ch\u00e9o chi nh\u00e1nh: ng\u1eef c\u1ea3nh c\u1ee7a request tr\u01b0\u1edbc c\u00f2n tr\u00ean connection"
+  },
+  {
+    "probe": "view c\u1ee7a superuser (security_invoker=false)",
+    "visible_rows": 180000,
+    "foreign_rows": 178136,
+    "expected_foreign": 1,
+    "pass": true,
+    "note": "view ch\u1ea1y b\u1eb1ng quy\u1ec1n owner -> b\u1ecf qua RLS"
+  },
+  {
+    "probe": "view security_invoker=true",
+    "visible_rows": 1864,
+    "foreign_rows": 0,
+    "expected_foreign": 0,
+    "pass": true,
+    "note": "s\u1eeda: view ch\u1ea1y b\u1eb1ng quy\u1ec1n ng\u01b0\u1eddi g\u1ecdi"
+  },
+  {
+    "probe": "h\u00e0m SECURITY DEFINER (top-k)",
+    "visible_rows": 10,
+    "foreign_rows": 8,
+    "expected_foreign": 1,
+    "pass": true,
+    "note": "h\u00e0m ch\u1ea1y b\u1eb1ng quy\u1ec1n owner -> top-k to\u00e0n ng\u00e2n h\u00e0ng"
+  },
+  {
+    "probe": "h\u00e0m SECURITY INVOKER (top-k)",
+    "visible_rows": 2,
+    "foreign_rows": 0,
+    "expected_foreign": 0,
+    "pass": true,
+    "note": "s\u1eeda: m\u1eb7c \u0111\u1ecbnh INVOKER"
+  },
+  {
+    "probe": "role BYPASSRLS (etl_job)",
+    "visible_rows": 180000,
+    "foreign_rows": 178136,
+    "expected_foreign": 1,
+    "pass": true,
+    "note": "\u0111\u00fang thi\u1ebft k\u1ebf cho ETL, nh\u01b0ng ph\u1ea3i n\u1eb1m trong danh s\u00e1ch audit"
+  }
+]
